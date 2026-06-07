@@ -1,0 +1,111 @@
+from weasyprint import HTML
+
+# محتوى المشروع بصيغة HTML متقدمة لتوليد PDF احترافي
+project_html = """
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        @page { size: A4; margin: 0; }
+        body { font-family: 'Arial', sans-serif; margin: 0; padding: 0; background-color: #f4f7f6; color: #333; }
+        
+        /* Cover Page Styles */
+        .cover {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #1e5631, #a4be7b);
+            color: white;
+            text-align: center;
+        }
+        .cover h1 { font-size: 45pt; margin-bottom: 10px; }
+        .cover h2 { font-size: 25pt; font-weight: normal; }
+        .cover .info { margin-top: 50px; font-size: 18pt; }
+
+        /* Content Pages */
+        .page { padding: 40px; height: 100vh; box-sizing: border-box; page-break-after: always; }
+        h3 { color: #1e5631; border-bottom: 3px solid #a4be7b; padding-bottom: 10px; margin-top: 30px; }
+        p { line-height: 1.8; font-size: 14pt; text-align: justify; }
+        
+        /* Poster Simulation Box */
+        .poster-box {
+            border: 10px solid #fff;
+            box-shadow: 0 0 20px rgba(0,0,0,0.2);
+            height: 500px;
+            background: #e8f5e9;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-around;
+            padding: 20px;
+            border-radius: 15px;
+        }
+        .poster-title { font-size: 35pt; color: #2e7d32; font-weight: bold; }
+        .poster-image-placeholder {
+            width: 250px;
+            height: 250px;
+            background: url('https://img.freepik.com/free-vector/cactus-pot-collection_23-2148154128.jpg') no-repeat center;
+            background-size: contain;
+        }
+        .poster-details { font-size: 16pt; color: #444; background: rgba(255,255,255,0.7); padding: 10px 20px; border-radius: 20px; }
+
+        .step-list { list-style: none; padding: 0; }
+        .step-list li { background: #fff; margin-bottom: 15px; padding: 15px; border-radius: 8px; border-right: 5px solid #1e5631; }
+        .step-list li b { color: #1e5631; }
+    </style>
+</head>
+<body>
+
+    <div class="cover">
+        <h1>مشروع الوحدة الأولى</h1>
+        <h2>مادة التقنية الرقمية 1-2</h2>
+        <div class="info">
+            <p>الموضوع: تصميم ملصق إعلاني لحدث مدرسي باستخدام GIMP</p>
+            <p>الفصل الدراسي الثاني</p>
+        </div>
+    </div>
+
+    <div class="page">
+        <h3>أولاً: وصف المشروع وأهدافه</h3>
+        <p>
+            يهدف هذا المشروع إلى تطبيق المهارات المكتسبة في الوحدة الأولى حول "معالجة الصور المتقدمة". تم اختيار موضوع <b>(يوم البيئة المدرسي)</b> لتسليط الضوء على النباتات المحلية (مثل الصبار) وأهمية الحفاظ عليها.
+        </p>
+
+        <h3>ثانياً: الخطوات التقنية المنفذة (GIMP Workflow)</h3>
+        <ul class="step-list">
+            <li><b>إنشاء مساحة العمل:</b> تم إنشاء ملف جديد بمقاسات مناسبة للملصق (A4) وبدقة 300 DPI لضمان جودة الطباعة.</li>
+            <li><b>إزالة الخلفية:</b> باستخدام أداة <b>Fuzzy Select Tool</b> وأداة <b>Scissors Select Tool</b>، تم قص صور النباتات بدقة وفصلها عن خلفيتها الأصلية.</li>
+            <li><b>تحجيم الصور وتدويرها:</b> تم استخدام أداة <b>Scale Tool</b> لتغيير حجم الصور لتتناسب مع التصميم، وأداة <b>Rotate Tool</b> لتعديل زاوية الميل.</li>
+            <li><b>إدارة الطبقات (Layers):</b> تم تنظيم العمل في طبقات منفصلة (طبقة الخلفية، طبقة الصور، طبقة النصوص) لتسهيل التعديل.</li>
+            <li><b>إضافة النصوص:</b> تم استخدام أداة <b>Text Tool</b> وكتابة تفاصيل الحدث مع اختيار خطوط واضحة وألوان متناسقة.</li>
+        </ul>
+    </div>
+
+    <div class="page" style="background-color: #fff;">
+        <h3 style="text-align:center;">ثالثاً: الملصق الإعلاني النهائي</h3>
+        <br>
+        <div class="poster-box">
+            <div style="font-size: 14pt; color: #1e5631;">نادي أصدقاء البيئة يقدم:</div>
+            <div class="poster-title">مهرجان البيئة المدرسي</div>
+            <div class="poster-image-placeholder"></div>
+            <div class="poster-details">
+                <b>المكان:</b> ساحة المدرسة الكبرى | <b>الزمان:</b> الخميس القادم 10 صباحاً
+            </div>
+            <div style="color: #666; font-style: italic;">"معاً لنحافظ على بيئتنا خضراء"</div>
+        </div>
+        <p style="text-align: center; font-size: 10pt; margin-top: 20px;">
+            (تمت معالجة الصور وتركيبها باستخدام أدوات التحديد والطبقات في GIMP)
+        </p>
+    </div>
+
+</body>
+</html>
+"""
+
+# تحويل المحتوى إلى ملف PDF
+output_path = "Digital_Technology_Project_Unit1.pdf"
+HTML(string=project_html).write_pdf(output_path)
